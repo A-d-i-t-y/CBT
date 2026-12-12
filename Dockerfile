@@ -5,4 +5,4 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 EXPOSE 5000
-CMD ["gunicorn", "-b", "0.0.0.0:5000", "-w", "2", "--threads", "4", "--timeout", "600", "app:app"]
+CMD ["sh", "-c", "gunicorn -b 0.0.0.0:${PORT:-5000} -w 1 --threads 4 --timeout 600 app:app"]
